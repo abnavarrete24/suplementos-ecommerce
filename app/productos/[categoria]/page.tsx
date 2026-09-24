@@ -15,7 +15,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${categorias[categoria].nombre} | Suplementos`,
+    title: categorias[categoria].nombre,
     description: categorias[categoria].descripcion,
   };
 }
