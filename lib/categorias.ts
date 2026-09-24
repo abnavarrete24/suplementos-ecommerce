@@ -2,6 +2,7 @@
  * Categorías del catálogo. La clave es el segmento que se usa en la URL
  * (/productos/[categoria]) y coincide con Producto.categoria en la base de datos.
  */
+
 export const categorias = {
   proteina: {
     nombre: "Proteínas",
@@ -26,3 +27,4 @@ export type CategoriaSlug = keyof typeof categorias;
 export function esCategoriaValida(valor: string): valor is CategoriaSlug {
   return valor in categorias;
 }
+
