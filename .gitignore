@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
+
+/app/generated/prisma
+
+# skills de agentes generadas por `prisma skills sync` (postinstall)
+# skills-lock.json sí se versiona: fija las versiones
+/.agents/skills
+/.claude/skills
+/.cursor/skills
+/.devin/skills
+/.windsurf/skills
