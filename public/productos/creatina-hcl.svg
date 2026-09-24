@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img">
+  <rect width="800" height="800" fill="#1A1A1A"/>
+  <circle cx="400" cy="350" r="250" fill="#FF5F00" opacity="0.08"/>
+  <g fill="none" stroke="#FF5F00" stroke-width="14" stroke-linejoin="round">
+    <path d="M300 230 h200 a40 40 0 0 1 40 40 v210 a40 40 0 0 1 -40 40 h-200 a40 40 0 0 1 -40 -40 v-210 a40 40 0 0 1 40 -40 z"/>
+    <path d="M345 230 v-40 a24 24 0 0 1 24 -24 h62 a24 24 0 0 1 24 24 v40"/>
+    <path d="M330 340 h140" stroke-width="10" opacity="0.5"/>
+    <path d="M330 400 h100" stroke-width="10" opacity="0.5"/>
+  </g>
+  <text x="400" y="105" fill="#A0A0A0" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="8" text-anchor="middle">CREATINA</text>
+  <text fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="700" text-anchor="middle"><tspan x="400" y="624">CREATINA</tspan><tspan x="400" y="700">HCL</tspan></text>
+</svg>
