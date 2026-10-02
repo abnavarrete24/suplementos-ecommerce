@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ProductCard from "../../../components/ProductCard";
 import { categorias, esCategoriaValida } from "../../../lib/categorias";
 import { prisma } from "../../../lib/prisma";
+import { estaAgotado, precioDesde } from "../../../lib/productos";
 
 export async function generateMetadata({
   params,
@@ -54,25 +55,18 @@ export default async function CategoriaPage({
         </p>
       ) : (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {productos.map((producto) => {
-            const precios = producto.variantes.map((v) => Number(v.precio));
-            const precioDesde =
-              precios.length > 0
-                ? Math.min(...precios)
-                : Number(producto.precioBase);
-
-            return (
-              <ProductCard
-                key={producto.id}
-                id={producto.id}
-                nombre={producto.nombre}
-                precio={precioDesde}
-                imagen={producto.imagen}
-                variantes={producto.variantes.length}
-                agotado={producto.variantes.every((v) => v.stock === 0)}
-              />
-            );
-          })}
+          {productos.map((producto) => (
+            <ProductCard
+              key={producto.id}
+              id={producto.id}
+              categoria={categoria}
+              nombre={producto.nombre}
+              precio={precioDesde(producto)}
+              imagen={producto.imagen}
+              variantes={producto.variantes.length}
+              agotado={estaAgotado(producto)}
+            />
+          ))}
         </div>
       )}
     </div>
