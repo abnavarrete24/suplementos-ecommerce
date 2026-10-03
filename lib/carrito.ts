@@ -77,6 +77,12 @@ function getServerSnapshot(): ItemCarrito[] {
   return VACIO;
 }
 
+// Para saber si ya pasamos la hidratación: el snapshot del servidor es false
+// y el del cliente true, así que React re-renderiza en cuanto puede leer el store.
+
+const siempreTrue = () => true;
+const siempreFalse = () => false;
+
 // --- Acciones ---
 
 export function agregar(item: Omit<ItemCarrito, "cantidad">, cantidad = 1) {
@@ -121,9 +127,10 @@ export function vaciar() {
 
 export function useCarrito() {
   const items = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const listo = useSyncExternalStore(subscribe, siempreTrue, siempreFalse);
 
   const cantidadTotal = items.reduce((suma, i) => suma + i.cantidad, 0);
   const total = items.reduce((suma, i) => suma + i.precio * i.cantidad, 0);
 
-  return { items, agregar, quitar, cambiarCantidad, vaciar, cantidadTotal, total };
+  return { items, listo, agregar, quitar, cambiarCantidad, vaciar, cantidadTotal, total };
 }
