@@ -75,6 +75,12 @@ export default async function ProductoPage({
           <p className="text-texto-secundario">{producto.descripcion}</p>
 
           <SelectorVariantes
+            producto={{
+              id: producto.id,
+              nombre: producto.nombre,
+              imagen: producto.imagen,
+              categoria: producto.categoria,
+            }}
             variantes={producto.variantes.map((v) => ({
               id: v.id,
               sabor: v.sabor,

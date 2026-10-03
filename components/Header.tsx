@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { categorias } from "../lib/categorias";
+import CarritoBadge from "./CarritoBadge";
 
 export default function Header() {
   return (
@@ -24,6 +25,7 @@ export default function Header() {
             ))}
           </ul>
         </nav>
+        <CarritoBadge/>
       </div>
     </header>
   );
