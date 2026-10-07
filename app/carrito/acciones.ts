@@ -1,0 +1,133 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { Prisma } from "@/app/generated/prisma/client";
+import { prisma } from "@/lib/prisma";
+
+// TODO: reemplazar por el usuario de la sesión cuando exista autenticación.
+const CORREO_CLIENTE_PRUEBA = "cliente@suplementos.local";
+
+const MAX_LINEAS = 50;
+
+export type LineaPedido = {
+  varianteId: string;
+  cantidad: number;
+};
+
+export type ResultadoPedido =
+  | { ok: true; pedidoId: string }
+  | { ok: false; error: string };
+
+/** Error esperable, con un mensaje que sí se le puede mostrar al usuario. */
+class ErrorDePedido extends Error {}
+
+export async function crearPedido(
+  lineas: LineaPedido[],
+): Promise<ResultadoPedido> {
+  // 1) Validar la forma de lo que llegó: esto es un endpoint POST público.
+  if (!Array.isArray(lineas) || lineas.length === 0) {
+    return { ok: false, error: "El carrito está vacío." };
+  }
+  if (lineas.length > MAX_LINEAS) {
+    return { ok: false, error: "El pedido tiene demasiados productos." };
+  }
+
+  const cantidades = new Map<string, number>();
+
+  for (const linea of lineas) {
+    if (typeof linea?.varianteId !== "string" || linea.varianteId === "") {
+      return { ok: false, error: "Pedido inválido." };
+    }
+    if (!Number.isInteger(linea.cantidad) || linea.cantidad < 1) {
+      return { ok: false, error: "Pedido inválido." };
+    }
+    // Si llega la misma variante repetida, se suman las cantidades.
+    const previa = cantidades.get(linea.varianteId) ?? 0;
+    cantidades.set(linea.varianteId, previa + linea.cantidad);
+  }
+
+  const usuario = await prisma.usuario.findUnique({
+    where: { correo: CORREO_CLIENTE_PRUEBA },
+    select: { id: true },
+  });
+
+  if (!usuario) {
+    return {
+      ok: false,
+      error: "No existe el usuario de prueba. Corré `npx prisma db seed`.",
+    };
+  }
+
+  let pedidoId: string;
+
+  try {
+    pedidoId = await prisma.$transaction(async (tx) => {
+      const variantes = await tx.variante.findMany({
+        where: { id: { in: [...cantidades.keys()] } },
+        orderBy: { id: "asc" },
+        select: {
+          id: true,
+          precio: true,
+          producto: { select: { nombre: true } },
+        },
+      });
+
+      if (variantes.length !== cantidades.size) {
+        throw new ErrorDePedido("Alguno de los productos ya no está disponible.");
+      }
+
+      let total = new Prisma.Decimal(0);
+      const detalles: {
+        varianteId: string;
+        cantidad: number;
+        precioUnitario: Prisma.Decimal;
+      }[] = [];
+
+      for (const variante of variantes) {
+        const cantidad = cantidades.get(variante.id)!;
+
+        // Descuento condicional: el WHERE exige que el stock alcance, así que
+        // la comprobación y el descuento son un solo UPDATE atómico.
+        const { count } = await tx.variante.updateMany({
+          where: { id: variante.id, stock: { gte: cantidad } },
+          data: { stock: { decrement: cantidad } },
+        });
+
+        if (count === 0) {
+          throw new ErrorDePedido(
+            `No queda stock suficiente de ${variante.producto.nombre}.`,
+          );
+        }
+
+        total = total.add(variante.precio.mul(cantidad));
+        detalles.push({
+          varianteId: variante.id,
+          cantidad,
+          precioUnitario: variante.precio,
+        });
+      }
+
+      const pedido = await tx.pedido.create({
+        data: {
+          usuarioId: usuario.id,
+          total,
+          detalles: { createMany: { data: detalles } },
+        },
+        select: { id: true },
+      });
+
+      return pedido.id;
+    });
+  } catch (e) {
+    if (e instanceof ErrorDePedido) {
+      return { ok: false, error: e.message };
+    }
+
+    console.error("crearPedido:", e);
+    return { ok: false, error: "No pudimos procesar tu pedido. Intentá de nuevo." };
+  }
+
+  // Fuera del try: el pedido ya existe, y un fallo acá no lo invalida.
+  revalidatePath("/productos");
+  return { ok: true, pedidoId };
+}

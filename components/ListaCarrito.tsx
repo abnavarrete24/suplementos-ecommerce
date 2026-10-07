@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/formato";
+import BotonConfirmarPedido from "@/components/BotonConfirmarPedido";
 
 export default function ListaCarrito() {
   const { items, listo, cambiarCantidad, quitar, vaciar, total, cantidadTotal } =
@@ -113,13 +114,17 @@ export default function ListaCarrito() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={vaciar}
-          className="border-texto-secundario hover:text-error rounded-lg border px-4 py-2 text-sm"
-        >
-          Vaciar carrito
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={vaciar}
+            className="border-texto-secundario hover:text-error rounded-lg border px-4 py-2 text-sm"
+          >
+            Vaciar carrito
+          </button>
+
+          <BotonConfirmarPedido />
+        </div>
       </div>
     </div>
   );
