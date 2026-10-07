@@ -8,7 +8,7 @@ const prisma = new PrismaClient({ adapter });
 type VarianteSeed = {
   sabor?: string;
   tamano?: string;
-  precio: number;
+  precio: string;
   stock: number;
 };
 
@@ -17,7 +17,7 @@ type ProductoSeed = {
   descripcion: string;
   categoria: string;
   imagen: string;
-  precioBase: number;
+  precioBase: string;
   infoNutricional?: string;
   variantes: VarianteSeed[];
 };
@@ -31,13 +31,13 @@ const productos: ProductoSeed[] = [
       "Proteína de suero aislada con filtrado en frío. Absorción rápida y mínimo contenido de lactosa, ideal para el post-entrenamiento.",
     categoria: "proteina",
     imagen: "/productos/whey-protein-isolate.svg",
-    precioBase: 49.9,
+    precioBase: "49.90",
     infoNutricional:
       "Por porción (30 g): 120 kcal · 27 g proteína · 1 g grasa · 1 g carbohidratos · 0 g azúcares",
     variantes: [
-      { sabor: "Chocolate", tamano: "2 lb", precio: 49.9, stock: 24 },
-      { sabor: "Vainilla", tamano: "2 lb", precio: 49.9, stock: 18 },
-      { sabor: "Chocolate", tamano: "5 lb", precio: 99.9, stock: 8 },
+      { sabor: "Chocolate", tamano: "2 lb", precio: "49.90", stock: 24 },
+      { sabor: "Vainilla", tamano: "2 lb", precio: "49.90", stock: 18 },
+      { sabor: "Chocolate", tamano: "5 lb", precio: "99.90", stock: 8 },
     ],
   },
   {
@@ -46,12 +46,12 @@ const productos: ProductoSeed[] = [
       "Mezcla de proteína de arveja, arroz integral y semilla de zapallo. Sin lácteos, sin soya y apta para dietas veganas.",
     categoria: "proteina",
     imagen: "/productos/proteina-vegana-organica.svg",
-    precioBase: 42.5,
+    precioBase: "42.50",
     infoNutricional:
       "Por porción (33 g): 130 kcal · 24 g proteína · 2 g grasa · 4 g carbohidratos · 3 g fibra",
     variantes: [
-      { sabor: "Cacao", tamano: "1 kg", precio: 42.5, stock: 15 },
-      { sabor: "Frutilla", tamano: "1 kg", precio: 42.5, stock: 11 },
+      { sabor: "Cacao", tamano: "1 kg", precio: "42.50", stock: 15 },
+      { sabor: "Frutilla", tamano: "1 kg", precio: "42.50", stock: 11 },
     ],
   },
   {
@@ -60,12 +60,12 @@ const productos: ProductoSeed[] = [
       "Proteína de digestión lenta que libera aminoácidos durante varias horas. Recomendada antes de dormir.",
     categoria: "proteina",
     imagen: "/productos/caseina-micelar.svg",
-    precioBase: 44,
+    precioBase: "44.00",
     infoNutricional:
       "Por porción (32 g): 115 kcal · 25 g proteína · 0.5 g grasa · 3 g carbohidratos",
     variantes: [
-      { sabor: "Vainilla", tamano: "2 lb", precio: 44, stock: 12 },
-      { sabor: "Cookies & Cream", tamano: "2 lb", precio: 46, stock: 6 },
+      { sabor: "Vainilla", tamano: "2 lb", precio: "44.00", stock: 12 },
+      { sabor: "Cookies & Cream", tamano: "2 lb", precio: "46.00", stock: 6 },
     ],
   },
   {
@@ -74,11 +74,11 @@ const productos: ProductoSeed[] = [
       "Creatina micronizada de máxima pureza para aumentar fuerza y volumen muscular. Sin sabor, se mezcla con cualquier bebida.",
     categoria: "creatina",
     imagen: "/productos/creatina-monohidratada.svg",
-    precioBase: 24.9,
+    precioBase: "24.90",
     infoNutricional: "Por porción (5 g): 5 g creatina monohidratada · 0 kcal",
     variantes: [
-      { sabor: "Sin sabor", tamano: "300 g", precio: 24.9, stock: 40 },
-      { sabor: "Sin sabor", tamano: "500 g", precio: 36.9, stock: 22 },
+      { sabor: "Sin sabor", tamano: "300 g", precio: "24.90", stock: 40 },
+      { sabor: "Sin sabor", tamano: "500 g", precio: "36.90", stock: 22 },
     ],
   },
   {
@@ -87,10 +87,10 @@ const productos: ProductoSeed[] = [
       "Clorhidrato de creatina con mayor solubilidad que el monohidrato. Requiere dosis menores y no genera retención de líquidos.",
     categoria: "creatina",
     imagen: "/productos/creatina-hcl.svg",
-    precioBase: 29.9,
+    precioBase: "29.90",
     infoNutricional: "Por porción (2 g): 2 g creatina HCL · 0 kcal",
     variantes: [
-      { sabor: "Sin sabor", tamano: "250 g", precio: 29.9, stock: 14 },
+      { sabor: "Sin sabor", tamano: "250 g", precio: "29.90", stock: 14 },
     ],
   },
   {
@@ -99,13 +99,13 @@ const productos: ProductoSeed[] = [
       "Fórmula preentrenamiento con cafeína, citrulina y beta-alanina para energía sostenida y mayor congestión muscular.",
     categoria: "preentreno",
     imagen: "/productos/preentreno-nitro-rush.svg",
-    precioBase: 34.9,
+    precioBase: "34.90",
     infoNutricional:
       "Por porción (12 g): 200 mg cafeína · 6 g L-citrulina · 3.2 g beta-alanina · 2 g taurina",
     variantes: [
-      { sabor: "Sandía", tamano: "30 servicios", precio: 34.9, stock: 20 },
-      { sabor: "Frutos rojos", tamano: "30 servicios", precio: 34.9, stock: 17 },
-      { sabor: "Limonada azul", tamano: "30 servicios", precio: 34.9, stock: 0 },
+      { sabor: "Sandía", tamano: "30 servicios", precio: "34.90", stock: 20 },
+      { sabor: "Frutos rojos", tamano: "30 servicios", precio: "34.90", stock: 17 },
+      { sabor: "Limonada azul", tamano: "30 servicios", precio: "34.90", stock: 0 },
     ],
   },
   {
@@ -114,10 +114,10 @@ const productos: ProductoSeed[] = [
       "Aminoácido que retrasa la fatiga muscular en series de alta intensidad. Se puede combinar con cualquier preentreno.",
     categoria: "preentreno",
     imagen: "/productos/beta-alanina.svg",
-    precioBase: 19.9,
+    precioBase: "19.90",
     infoNutricional: "Por porción (3.2 g): 3.2 g beta-alanina · 0 kcal",
     variantes: [
-      { sabor: "Sin sabor", tamano: "200 g", precio: 19.9, stock: 26 },
+      { sabor: "Sin sabor", tamano: "200 g", precio: "19.90", stock: 26 },
     ],
   },
   {
@@ -126,12 +126,12 @@ const productos: ProductoSeed[] = [
       "Complejo de 23 vitaminas y minerales formulado para deportistas con alta carga de entrenamiento.",
     categoria: "vitaminas",
     imagen: "/productos/multivitaminico-deportivo.svg",
-    precioBase: 18.5,
+    precioBase: "18.50",
     infoNutricional:
       "Por porción (2 cápsulas): vitaminas A, C, D3, E, K, complejo B · zinc · magnesio · selenio",
     variantes: [
-      { tamano: "60 cápsulas", precio: 18.5, stock: 35 },
-      { tamano: "120 cápsulas", precio: 31.9, stock: 19 },
+      { tamano: "60 cápsulas", precio: "18.50", stock: 35 },
+      { tamano: "120 cápsulas", precio: "31.90", stock: 19 },
     ],
   },
   {
@@ -140,10 +140,10 @@ const productos: ProductoSeed[] = [
       "Aceite de pescado concentrado con alto aporte de EPA y DHA. Apoya la salud cardiovascular y articular.",
     categoria: "vitaminas",
     imagen: "/productos/omega-3-ultra.svg",
-    precioBase: 22,
+    precioBase: "22.00",
     infoNutricional:
       "Por porción (1 cápsula): 1000 mg aceite de pescado · 360 mg EPA · 240 mg DHA",
-    variantes: [{ tamano: "90 cápsulas", precio: 22, stock: 28 }],
+    variantes: [{ tamano: "90 cápsulas", precio: "22.00", stock: 28 }],
   },
   {
     nombre: "Vitamina D3 + K2",
@@ -151,10 +151,10 @@ const productos: ProductoSeed[] = [
       "Combinación de D3 y K2 (MK-7) para mejorar la absorción de calcio y la salud ósea.",
     categoria: "vitaminas",
     imagen: "/productos/vitamina-d3-k2.svg",
-    precioBase: 15.9,
+    precioBase: "15.90",
     infoNutricional:
       "Por porción (1 cápsula): 4000 UI vitamina D3 · 100 mcg vitamina K2 (MK-7)",
-    variantes: [{ tamano: "60 cápsulas", precio: 15.9, stock: 31 }],
+    variantes: [{ tamano: "60 cápsulas", precio: "15.90", stock: 31 }],
   },
 ];
 

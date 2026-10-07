@@ -29,7 +29,7 @@ model Producto {
   descripcion     String
   categoria       String     // "proteina""creatina", "preentreno", "vitaminas"
   imagen          String
-  precioBase      Decimal
+  precioBase      Decimal @db.Decimal(10, 2)
   infoNutricional String?
   variantes       Variante[]
   creadoEn        DateTime   @default(now())
@@ -41,7 +41,7 @@ model Variante {
   productoId  String
   sabor       String?
   tamano      String?
-  precio      Decimal
+  precio      Decimal @db.Decimal(10, 2)
   stock       Int
   detalles    DetallePedido[]
 }
@@ -52,7 +52,7 @@ model Pedido {
   usuarioId  String
   fecha      DateTime        @default(now())
   estado     String          @default("pendiente") // pendiente, pagado, enviado, entregado
-  total      Decimal
+  total      Decimal @db.Decimal(10, 2)
   detalles   DetallePedido[]
   pago       Pago?
 }
@@ -64,7 +64,7 @@ model DetallePedido {
   variante       Variante @relation(fields: [varianteId], references: [id])
   varianteId     String
   cantidad       Int
-  precioUnitario Decimal
+  precioUnitario Decimal @db.Decimal(10, 2)
 }
 
 model Pago {
