@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../app/generated/prisma/client";
+import bcrypt from "bcryptjs";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -158,8 +159,6 @@ const productos: ProductoSeed[] = [
   },
 ];
 
-// TODO: reemplazar las contraseñas por hashes (bcrypt/argon2) cuando se
-// implemente la autenticación.
 const usuarios = [
   {
     nombre: "Administrador",
@@ -206,7 +205,7 @@ async function main() {
     await prisma.usuario.upsert({
       where: { correo: usuario.correo },
       update: {},
-      create: usuario,
+      create: { ...usuario, contrasena: await bcrypt.hash(usuario.contrasena, 10) },
     });
   }
 
