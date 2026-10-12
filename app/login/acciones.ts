@@ -3,7 +3,7 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { crearSesion } from "@/lib/sesion";
+import { borrarSesion, crearSesion } from "@/lib/sesion";
 
 export type EstadoLogin = { error: string } | undefined;
 
@@ -32,3 +32,9 @@ export async function iniciarSesion(
     await crearSesion({ usuarioId: usuario.id, rol: usuario.rol });
     redirect("/");
 }
+
+export async function cerrarSesion() {
+    await borrarSesion();
+    redirect("/login");
+}
+

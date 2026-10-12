@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { categorias } from "../lib/categorias";
 import CarritoBadge from "./CarritoBadge";
+import MenuUsuario from "./MenuUsuario";
 
 export default function Header() {
   return (
@@ -25,7 +26,10 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <CarritoBadge/>
+        <div className="flex items-center gap-4">
+          <MenuUsuario/>
+          <CarritoBadge/>
+        </div>
       </div>
     </header>
   );
