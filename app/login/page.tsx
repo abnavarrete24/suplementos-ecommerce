@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FormularioLogin from "@/components/FormularioLogin";
+import Link from "next/link";
 
 export const metadata: Metadata = {
     title: "Iniciar sesión",
@@ -12,6 +13,12 @@ export default function LoginPage(){
             <div className="mt-6 flex w-full justify-center">
                 <FormularioLogin/>
             </div>
+            <p className="text-texto-secundario mt-6 text-sm">
+                ¿Necesitas registrarte?{" "}
+                <Link href="/registro" className="text-acento hover:underline">
+                    Registrese
+                </Link>
+            </p>
         </div>
     );
 }
