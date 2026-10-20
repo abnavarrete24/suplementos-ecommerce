@@ -3,9 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@/app/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-
-// TODO: reemplazar por el usuario de la sesión cuando exista autenticación.
-const CORREO_CLIENTE_PRUEBA = "cliente@suplementos.local";
+import { leerSesion } from "@/lib/sesion";
 
 const MAX_LINEAS = 50;
 
@@ -46,16 +44,19 @@ export async function crearPedido(
     cantidades.set(linea.varianteId, previa + linea.cantidad);
   }
 
+  const sesion = await leerSesion();
+
+  if (!sesion) {
+    return { ok: false, error: "Inicia sesión para confirmar el pedido." };
+  }
+
+  // La cookie puede ser válida y el usuario ya no existir (p. ej. si se borró).
   const usuario = await prisma.usuario.findUnique({
-    where: { correo: CORREO_CLIENTE_PRUEBA },
+    where: { id: sesion.usuarioId },
     select: { id: true },
   });
-
   if (!usuario) {
-    return {
-      ok: false,
-      error: "No existe el usuario de prueba. Corré `npx prisma db seed`.",
-    };
+    return { ok: false, error: "Tu sesión ya no es válida. Vuelve a iniciar sesión." };
   }
 
   let pedidoId: string;
