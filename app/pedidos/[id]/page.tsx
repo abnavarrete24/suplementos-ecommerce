@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatearPrecio } from "@/lib/formato";
 import { prisma } from "@/lib/prisma";
+import { verificarSesion } from "@/lib/dal";
 
 export const metadata: Metadata = {
   title: "Pedido confirmado",
@@ -21,13 +22,14 @@ export default async function PedidoPage({
   params,
 }: PageProps<"/pedidos/[id]">) {
   const { id } = await params;
+  const sesion = await verificarSesion();
 
   if (!UUID.test(id)) {
     notFound();
   }
 
   const pedido = await prisma.pedido.findUnique({
-    where: { id },
+    where: { id, usuarioId: sesion.usuarioId },
     include: {
       detalles: {
         orderBy: { id: "asc" },
