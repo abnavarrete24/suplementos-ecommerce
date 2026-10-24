@@ -5,7 +5,7 @@ import { useCarrito } from "@/lib/carrito";
 import { formatearPrecio } from "@/lib/formato";
 import BotonConfirmarPedido from "@/components/BotonConfirmarPedido";
 
-export default function ListaCarrito() {
+export default function ListaCarrito({ conSesion }: { conSesion: boolean }) {
   const { items, listo, cambiarCantidad, quitar, vaciar, total, cantidadTotal } =
     useCarrito();
 
@@ -122,8 +122,17 @@ export default function ListaCarrito() {
           >
             Vaciar carrito
           </button>
-
-          <BotonConfirmarPedido />
+        
+          {conSesion ? (
+            <BotonConfirmarPedido />
+          ) : (
+            <Link
+              href="/login"
+              className="bg-acento rounded-lg px-5 py-3 font-semibold text-black transition-opacity hover:opacity-90"
+            >
+              Inicia sesión para comprar
+            </Link>
+          )}
         </div>
       </div>
     </div>
