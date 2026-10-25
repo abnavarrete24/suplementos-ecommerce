@@ -2,11 +2,11 @@
 import { useActionState } from "react";
 import { iniciarSesion } from "@/app/login/acciones";
 
-export default function FormularioLogin() {
+export default function FormularioLogin({ siguiente }: { siguiente?: string }) {
     const [estado, accion, enCurso] = useActionState(iniciarSesion, undefined);
-
     return (
-        <form action={accion} className="flex w-full max-w-sm flex-col gap-4">
+        <form action={accion} className="flex w-full max-w-sm flex-col gap-4">            
+            <input type="hidden" name="siguiente" value={siguiente ?? ""}/>
             <label className="flex flex-col gap-1">
                 <span className="text-sm font-medium">Correo</span>
                 <input

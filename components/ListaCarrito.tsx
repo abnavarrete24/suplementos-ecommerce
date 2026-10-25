@@ -127,7 +127,7 @@ export default function ListaCarrito({ conSesion }: { conSesion: boolean }) {
             <BotonConfirmarPedido />
           ) : (
             <Link
-              href="/login"
+              href="/login?siguiente=/carrito"
               className="bg-acento rounded-lg px-5 py-3 font-semibold text-black transition-opacity hover:opacity-90"
             >
               Inicia sesión para comprar
