@@ -4,16 +4,9 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { borrarSesion, crearSesion } from "@/lib/sesion";
+import { rutaSegura } from "@/lib/redireccion";
 
 export type EstadoLogin = { error: string } | undefined;
-
-/** Solo acepta rutas internas; cualquier otra cosa vuelve al inicio. */
-function rutaSegura(valor: FormDataEntryValue | null): string {
-    if (typeof valor !== "string") return "/";
-    if (!valor.startsWith("/")) return "/";
-    if (valor.startsWith("//") || valor.startsWith("/\\")) return "/";
-    return valor;
-}
 
 export async function iniciarSesion(
     _estado: EstadoLogin,

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { Prisma } from "@/app/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { crearSesion } from "@/lib/sesion";
+import { rutaSegura } from "@/lib/redireccion";
 
 export type EstadoRegistro = { error: string } | undefined;
 
@@ -54,6 +55,6 @@ export async function registrarse(
     }
 
     await crearSesion({ usuarioId: usuario.id, rol: usuario.rol});
-    redirect("/");
+    redirect(rutaSegura(formData.get("siguiente")));
 
 }

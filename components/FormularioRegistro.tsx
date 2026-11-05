@@ -2,11 +2,12 @@
 import { useActionState } from "react";
 import { registrarse } from "@/app/registro/acciones";
 
-export default function FormularioRegistro() {
+export default function FormularioRegistro({ siguiente }: { siguiente?: string }) {
     const [estado, accion, enCurso] = useActionState(registrarse, undefined);
 
     return (
         <form action={accion} className="flex w-full max-w-sm flex-col gap-4">
+            <input type="hidden" name="siguiente" value={siguiente ?? ""} />
             <label className="flex flex-col gap-1">
                 <span className="text-sm font-medium">Nombre</span>
                 <input
