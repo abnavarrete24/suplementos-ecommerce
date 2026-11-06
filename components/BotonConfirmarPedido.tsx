@@ -25,7 +25,7 @@ export default function BotonConfirmarPedido(){
             }
 
             vaciar();
-            router.push(`/pedidos/${resultado.pedidoId}`);
+            router.push(`/pedidos/${resultado.pedidoId}?nuevo=1`);
         });
     }
     return (

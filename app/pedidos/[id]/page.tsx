@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { verificarSesion } from "@/lib/dal";
 
 export const metadata: Metadata = {
-  title: "Pedido confirmado",
+  title: "Detalle del pedido",
 };
 
 /** El id es un uuid: si no tiene esa forma, Postgres fallaría al castearlo. */
@@ -20,8 +20,10 @@ const formateadorFecha = new Intl.DateTimeFormat("es", {
 
 export default async function PedidoPage({
   params,
+  searchParams,
 }: PageProps<"/pedidos/[id]">) {
   const { id } = await params;
+  const { nuevo } = await searchParams;
   const sesion = await verificarSesion();
 
   if (!UUID.test(id)) {
@@ -52,8 +54,24 @@ export default async function PedidoPage({
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
-      <p className="text-exito font-semibold">Pedido confirmado</p>
-      <h1 className="mt-1 text-3xl font-bold">¡Gracias por tu compra!</h1>
+      {nuevo === "1" ? (
+        <>
+          <p className="text-exito font-semibold">Pedido confirmado</p>
+          <h1 className="mt-1 text-3xl font-bold">¡Gracias por tu compra!</h1>
+        </>
+      ) : (
+        <>
+          <Link
+            href="/pedidos"
+            className="text-texto-secundario hover:text-acento text-sm"
+          >
+            ← Mis pedidos
+          </Link>
+          <h1 className="mt-1 text-3xl font-bold">
+            Pedido #{pedido.id.slice(0, 8)}
+          </h1>
+        </>
+      )}
 
       <dl className="text-texto-secundario mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
         <dt>Número</dt>
