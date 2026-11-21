@@ -53,6 +53,14 @@ model Pedido {
   fecha      DateTime        @default(now())
   estado     String          @default("pendiente") // pendiente, pagado, enviado, entregado
   total      Decimal @db.Decimal(10, 2)
+  // Dirección de envío: copia al momento de la compra. Opcional porque
+  // los pedidos anteriores a esta migración no la tienen.
+  destinatario String?
+  telefono     String?
+  calle        String? // calle y número
+  depto        String? // depto, oficina, casa (opcional también al comprar)
+  comuna       String?
+  region       String?
   detalles   DetallePedido[]
   pago       Pago?
 }
