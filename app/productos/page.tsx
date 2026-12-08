@@ -5,6 +5,7 @@ import ProductCard from "@/components/ProductCard";
 import { categorias } from "@/lib/categorias";
 import { prisma } from "@/lib/prisma";
 import { estaAgotado, precioDesde } from "@/lib/productos";
+import { esObjetivoValido, objetivos } from "@/lib/objetivos";
 
 //Exportación de la metadata. Como es una página estática (sin params), no hace falta generateMetadata: alcanza con un objeto:
 
@@ -13,8 +14,14 @@ export const metadata: Metadata = {
     description: "Todos los productos de la tienda.",
 };
 
-export default async function ProductosPage() {
+export default async function ProductosPage({
+    searchParams,
+}: PageProps<"/productos">) {
+    const { objetivo } = await searchParams;
+    const filtro = esObjetivoValido(objetivo) ? objetivo : null;
+
     const productos = await prisma.producto.findMany({
+        where: filtro ? { objetivos: { has: filtro } } : {},
         orderBy: [{ categoria: "asc" }, { nombre: "asc" }],
         include: { variantes: { select: { precio: true, stock: true } } },
     });
@@ -22,7 +29,24 @@ export default async function ProductosPage() {
     return (
         <div className="mx-auto w-full max-w-6xl px-4 py-10">
             <h1 className="text-3xl font-bold">Catálogo</h1>
+            <nav aria-label="Filtrar por objetivo" className="mt-6 flex flex-wrap gap-2">
+                <Link
+                    href="/productos"
+                    className={`rounded-full border px-4 py-2 text-sm ${filtro === null ? "bg-acento border-acento font-semibold text-black" : "border-texto-secundario hover:text-acento"}`}
+                >
+                    Todos
+                </Link>
 
+                {Object.entries(objetivos).map(([slug, info]) => (
+                    <Link
+                        key={slug}
+                        href={`/productos?objetivo=${slug}`}
+                        className={`rounded-full border px-4 py-2 text-sm ${filtro === slug ? "bg-acento border-acento font-semibold text-black" : "border-texto-secundario hover:text-acento"}`}
+                    >
+                        {info.nombre}
+                    </Link>
+                ))}
+            </nav>
             {Object.entries(categorias).map(([slug, info]) => {
                 const delGrupo = productos.filter((p) => p.categoria === slug);
 

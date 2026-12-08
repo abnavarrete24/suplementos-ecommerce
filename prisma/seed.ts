@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../app/generated/prisma/client";
 import bcrypt from "bcryptjs";
+import type { ObjetivoSlug } from "../lib/objetivos";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -17,6 +18,7 @@ type ProductoSeed = {
   nombre: string;
   descripcion: string;
   categoria: string;
+  objetivos: ObjetivoSlug[];
   imagen: string;
   precioBase: string;
   infoNutricional?: string;
@@ -31,6 +33,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Proteína de suero aislada con filtrado en frío. Absorción rápida y mínimo contenido de lactosa, ideal para el post-entrenamiento.",
     categoria: "proteina",
+    objetivos: ["masa_muscular", "perdida_peso"],
     imagen: "/productos/whey-protein-isolate.svg",
     precioBase: "49.90",
     infoNutricional:
@@ -46,6 +49,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Mezcla de proteína de arveja, arroz integral y semilla de zapallo. Sin lácteos, sin soya y apta para dietas veganas.",
     categoria: "proteina",
+    objetivos: ["masa_muscular", "perdida_peso"],
     imagen: "/productos/proteina-vegana-organica.svg",
     precioBase: "42.50",
     infoNutricional:
@@ -60,6 +64,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Proteína de digestión lenta que libera aminoácidos durante varias horas. Recomendada antes de dormir.",
     categoria: "proteina",
+    objetivos: ["masa_muscular"],
     imagen: "/productos/caseina-micelar.svg",
     precioBase: "44.00",
     infoNutricional:
@@ -74,6 +79,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Creatina micronizada de máxima pureza para aumentar fuerza y volumen muscular. Sin sabor, se mezcla con cualquier bebida.",
     categoria: "creatina",
+    objetivos: ["masa_muscular", "rendimiento"],
     imagen: "/productos/creatina-monohidratada.svg",
     precioBase: "24.90",
     infoNutricional: "Por porción (5 g): 5 g creatina monohidratada · 0 kcal",
@@ -87,6 +93,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Clorhidrato de creatina con mayor solubilidad que el monohidrato. Requiere dosis menores y no genera retención de líquidos.",
     categoria: "creatina",
+    objetivos: ["masa_muscular", "rendimiento"],
     imagen: "/productos/creatina-hcl.svg",
     precioBase: "29.90",
     infoNutricional: "Por porción (2 g): 2 g creatina HCL · 0 kcal",
@@ -99,6 +106,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Fórmula preentrenamiento con cafeína, citrulina y beta-alanina para energía sostenida y mayor congestión muscular.",
     categoria: "preentreno",
+    objetivos: ["rendimiento"],
     imagen: "/productos/preentreno-nitro-rush.svg",
     precioBase: "34.90",
     infoNutricional:
@@ -114,6 +122,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Aminoácido que retrasa la fatiga muscular en series de alta intensidad. Se puede combinar con cualquier preentreno.",
     categoria: "preentreno",
+    objetivos: ["rendimiento"],
     imagen: "/productos/beta-alanina.svg",
     precioBase: "19.90",
     infoNutricional: "Por porción (3.2 g): 3.2 g beta-alanina · 0 kcal",
@@ -126,6 +135,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Complejo de 23 vitaminas y minerales formulado para deportistas con alta carga de entrenamiento.",
     categoria: "vitaminas",
+    objetivos: ["rendimiento"],
     imagen: "/productos/multivitaminico-deportivo.svg",
     precioBase: "18.50",
     infoNutricional:
@@ -140,6 +150,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Aceite de pescado concentrado con alto aporte de EPA y DHA. Apoya la salud cardiovascular y articular.",
     categoria: "vitaminas",
+    objetivos: ["rendimiento"],
     imagen: "/productos/omega-3-ultra.svg",
     precioBase: "22.00",
     infoNutricional:
@@ -151,6 +162,7 @@ const productos: ProductoSeed[] = [
     descripcion:
       "Combinación de D3 y K2 (MK-7) para mejorar la absorción de calcio y la salud ósea.",
     categoria: "vitaminas",
+    objetivos: ["rendimiento"],
     imagen: "/productos/vitamina-d3-k2.svg",
     precioBase: "15.90",
     infoNutricional:

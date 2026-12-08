@@ -27,7 +27,8 @@ model Producto {
   id              String     @id @default(uuid())
   nombre          String
   descripcion     String
-  categoria       String     // "proteina""creatina", "preentreno", "vitaminas"
+  categoria       String     // "proteina", "creatina", "preentreno", "vitaminas"
+  objetivos       String[]   @default([]) // "masa_muscular", "perdida_peso", "rendimiento"
   imagen          String
   precioBase      Decimal @db.Decimal(10, 2)
   infoNutricional String?
