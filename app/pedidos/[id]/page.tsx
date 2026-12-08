@@ -82,6 +82,21 @@ export default async function PedidoPage({
         <dd className="capitalize">{pedido.estado}</dd>
       </dl>
 
+      {pedido.destinatario && (
+        <section className="bg-fondo-secundario mt-6 rounded-xl p-4 text-sm">
+          <h2 className="font-semibold mb-2">Dirección de envío</h2>
+          <p>{pedido.destinatario}</p>
+          <p className="text-texto-secundario">
+            {pedido.calle} 
+            {pedido.depto && `, ${pedido.depto}`}
+          </p>
+          <p className="text-texto-secundario">
+            {pedido.comuna}, {pedido.region}
+          </p>
+          <p className="text-texto-secundario">{pedido.telefono}</p>
+        </section>
+      )}
+
       <ul className="mt-8 flex flex-col gap-4">
         {pedido.detalles.map((detalle) => {
           const { variante } = detalle;

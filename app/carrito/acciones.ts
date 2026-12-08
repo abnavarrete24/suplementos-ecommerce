@@ -12,15 +12,58 @@ export type LineaPedido = {
   cantidad: number;
 };
 
+export type DireccionEnvio = {
+  destinatario: string;
+  telefono: string;
+  calle: string;
+  depto: string;
+  comuna: string;
+  region: string;
+};
+
 export type ResultadoPedido =
   | { ok: true; pedidoId: string }
   | { ok: false; error: string };
 
 /** Error esperable, con un mensaje que sí se le puede mostrar al usuario. */
-class ErrorDePedido extends Error {}
+class ErrorDePedido extends Error { }
+
+const MAX_CAMPO = 120;
+
+/** Limpia la direccion que llego del cliente. Devuelve null si no sirve */
+
+function limpiarDireccion(entrada: unknown) {
+  if (typeof entrada !== "object" || entrada === null) {
+    return null;
+  }
+    const d = entrada as Record<string, unknown>;
+
+    // Lo que no sea string cuenta como vacio.
+    const campo = (nombre: keyof DireccionEnvio) => {
+      const valor = d[nombre];
+      return typeof valor === "string" ? valor.trim() : "";
+    };
+
+    const direccion = {
+      destinatario: campo("destinatario"),
+      telefono: campo("telefono"),
+      calle: campo("calle"),
+      depto: campo("depto"),
+      comuna: campo("comuna"),
+      region: campo("region"),
+    };
+
+    const { depto, ...obligatorios } = direccion;
+    if (Object.values(obligatorios).some((v) => v === "")) return null;
+    if (Object.values(direccion).some((v) => v.length > MAX_CAMPO)) return null;
+
+    // Depto vacío se guarda como null, no como "".
+    return { ...direccion, depto: depto === "" ? null : depto };
+}
 
 export async function crearPedido(
   lineas: LineaPedido[],
+  direccion: DireccionEnvio,
 ): Promise<ResultadoPedido> {
   // 1) Validar la forma de lo que llegó: esto es un endpoint POST público.
   if (!Array.isArray(lineas) || lineas.length === 0) {
@@ -42,6 +85,11 @@ export async function crearPedido(
     // Si llega la misma variante repetida, se suman las cantidades.
     const previa = cantidades.get(linea.varianteId) ?? 0;
     cantidades.set(linea.varianteId, previa + linea.cantidad);
+  }
+
+  const envio = limpiarDireccion(direccion);
+  if (!envio){
+    return { ok: false, error: "Dirección de envío inválida." };
   }
 
   const sesion = await leerSesion();
@@ -112,6 +160,7 @@ export async function crearPedido(
         data: {
           usuarioId: usuario.id,
           total,
+          ...envio,
           detalles: { createMany: { data: detalles } },
         },
         select: { id: true },
