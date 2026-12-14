@@ -12,7 +12,7 @@ export async function generateMetadata({
   const { id } = await params;
 
   const producto = await prisma.producto.findUnique({
-    where: { id },
+    where: { id, activo: true },
     select: { nombre: true, descripcion: true },
   });
 
@@ -40,14 +40,9 @@ export default async function ProductoPage({
     include: { variantes: { orderBy: { precio: "asc" } } },
   });
 
-  if (!producto || producto.categoria !== categoria) {
+  if (!producto || !producto.activo || producto.categoria !== categoria) {
     notFound();
   }
-
-  /*const precioDesde =
-    producto.variantes.length > 0
-      ? Number(producto.variantes[0].precio)
-      : Number(producto.precioBase);*/
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10">

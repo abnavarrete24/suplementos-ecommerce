@@ -31,7 +31,7 @@ export default async function CategoriaPage({
   }
 
   const productos = await prisma.producto.findMany({
-    where: { categoria },
+    where: { categoria, activo: true },
     orderBy: { nombre: "asc" },
     include: {
       variantes: {

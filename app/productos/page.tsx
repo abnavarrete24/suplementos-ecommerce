@@ -21,7 +21,7 @@ export default async function ProductosPage({
     const filtro = esObjetivoValido(objetivo) ? objetivo : null;
 
     const productos = await prisma.producto.findMany({
-        where: filtro ? { objetivos: { has: filtro } } : {},
+        where: { activo: true, objetivos: filtro ? { has: filtro } : undefined },
         orderBy: [{ categoria: "asc" }, { nombre: "asc" }],
         include: { variantes: { select: { precio: true, stock: true } } },
     });

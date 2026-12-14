@@ -112,7 +112,7 @@ export async function crearPedido(
   try {
     pedidoId = await prisma.$transaction(async (tx) => {
       const variantes = await tx.variante.findMany({
-        where: { id: { in: [...cantidades.keys()] } },
+        where: { id: { in: [...cantidades.keys()] }, producto: { activo: true } },
         orderBy: { id: "asc" },
         select: {
           id: true,
