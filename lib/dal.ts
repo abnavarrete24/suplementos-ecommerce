@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { redirect } from "next/navigation";
+import { redirect, notFound } from "next/navigation";
 import { leerSesion } from "@/lib/sesion";
 import { prisma } from "@/lib/prisma";
 
@@ -24,5 +24,16 @@ export const obtenerUsuario = cache(async () => {
         where: { id: sesion.usuarioId },
         select: { id: true, nombre: true, correo: true, rol: true },        
     });
+    return usuario;
+});
+
+/**
+ * Devuelve el usuario si es administrador. Sin sesión redirige a /login,
+ * y a cualquier otro usuario le responde 404.
+ * El rol se lee de la base, no de la cookie.
+ */
+export const verificarAdmin = cache(async () => {
+    const usuario = await obtenerUsuario();
+    if (usuario?.rol !== "administrador") notFound();
     return usuario;
 });

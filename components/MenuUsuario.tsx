@@ -22,6 +22,11 @@ export default async function MenuUsuario() {
     return (
         <div className="flex items-center gap-3 text-sm">
             <span>Hola, {usuario?.nombre ?? "cliente"}</span>
+            {usuario?.rol === "administrador" && (
+                <Link href="/admin" className="text-acento hover:underline">
+                    Panel
+                </Link>
+            )}
             <Link href="/pedidos" className="text-texto-secundario hover:text-acento transition-colors">
                 Mis pedidos
             </Link>
