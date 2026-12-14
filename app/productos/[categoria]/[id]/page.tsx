@@ -64,6 +64,7 @@ export default async function ProductoPage({
             src={producto.imagen}
             alt={producto.nombre}
             fill
+            loading="eager"
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
           />

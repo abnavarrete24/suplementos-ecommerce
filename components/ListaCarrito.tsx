@@ -34,7 +34,7 @@ export default function ListaCarrito({ conSesion }: { conSesion: boolean }) {
   return (
     <div className="flex flex-col gap-6">
       <ul className="flex flex-col gap-4">
-        {items.map((item) => {
+        {items.map((item, indice) => {
           const url = `/productos/${item.categoria}/${item.productoId}`;
 
           return (
@@ -47,6 +47,7 @@ export default function ListaCarrito({ conSesion }: { conSesion: boolean }) {
                 className="bg-background relative aspect-square w-20 shrink-0 overflow-hidden rounded-lg"
               >
                 <Image
+                  loading={indice === 0 ? "eager" : "lazy"}
                   src={item.imagen}
                   alt={item.nombre}
                   fill

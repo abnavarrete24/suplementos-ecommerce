@@ -25,6 +25,6 @@ export const categorias = {
 export type CategoriaSlug = keyof typeof categorias;
 
 export function esCategoriaValida(valor: string): valor is CategoriaSlug {
-  return valor in categorias;
+  return Object.hasOwn(categorias, valor);
 }
 

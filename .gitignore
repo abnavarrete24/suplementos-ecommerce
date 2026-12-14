@@ -52,3 +52,6 @@ next-env.d.ts
 /.cursor/skills
 /.devin/skills
 /.windsurf/skills
+
+# configuración local del editor Cursor
+/.cursor/
